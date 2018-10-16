@@ -11,25 +11,45 @@ For an overview of the spatial shape of this data we can extract the coordinates
 ```r
 plot(getCoordinates(VALUE_Iberia_pr))
 ```
-This object has not a defined projection, however, we do know from the data provider that the datum and other projection arguments are: `"+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0"` as passed to function `CRS` (package `rgdal`). Therefore we give this information to argument `original.CRS` to define the original projection. In this case we also transform the datum of the object (`new.CRS = "+init=epsg:28992"`)
+This object has a defined projection:
+
+```r
+attributes(VALUE_Iberia_pr$xyCoords)
+```
+
+But we want to transform the datum of the object (`new.CRS = "+init=epsg:28992"`)
 
 ```r
 new <- projectGrid(VALUE_Iberia_pr,
-                     original.CRS = "+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0",
                      new.CRS = "+init=epsg:28992")
 plot(getCoordinates(new))
 ```
 
-We can perform the same operation for gridded data (e.g. object `EOBS_Iberia_pr`). In this case we also use package `visualizeR` (function `spatialPlot`) to plot the resulting projected data.
+We can perform the same operation for gridded data (e.g. object `EOBS_Iberia_pr`). 
 
 ```r
 data("EOBS_Iberia_pr")
 plot(get2DmatCoordinates(EOBS_Iberia_pr))
+```
+This object has not a standard definition of the projection.
+
+```r
+attributes(EOBS_Iberia_pr$xyCoords)
+```
+
+However, we do know from the data provider that the datum and other projection arguments are: `"+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0"` as passed to function `CRS` (package `rgdal`). Therefore we give this information to argument `original.CRS` to define the original projection and allow the transformation.
+
+```r
 grid <- projectGrid(EOBS_Iberia_pr,
                      original.CRS = "+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0",
                      new.CRS = "+init=epsg:28992")
 plot(get2DmatCoordinates(grid))
-require(visualizeR)
-spatialPlot(climatology(grid))
 ```
 
+In this example we also use package `visualizeR` (function `spatialPlot`) to plot the original and projected data.
+
+```r
+require(visualizeR)
+spatialPlot(climatology(EOBS_Iberia_pr))
+spatialPlot(climatology(grid))
+```
