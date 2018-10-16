@@ -9,5 +9,5 @@ This package is part of the [climate4R bundle](http://www.meteo.unican.es/climat
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
 1. [Package Installation](https://github.com/SantanderMetGroup/geoprocessoR/wiki/Installation)
-2. Projecting data
-2. Spatial overly
+2. [Projecting data](https://github.com/SantanderMetGroup/geoprocessoR/wiki/Projecting-data)
+2. [Spatial overly](https://github.com/SantanderMetGroup/geoprocessoR/wiki/Spatial-overly)
