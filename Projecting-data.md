@@ -53,3 +53,10 @@ require(visualizeR)
 spatialPlot(climatology(EOBS_Iberia_pr))
 spatialPlot(climatology(grid))
 ```
+
+We might only be interested in defining the projection and not in transforming it:
+
+```r
+def_EOBS_Iberia_pr <- projectGrid(EOBS_Iberia_pr,
+                     original.CRS = "+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0")
+```
