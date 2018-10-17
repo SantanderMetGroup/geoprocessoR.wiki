@@ -11,6 +11,8 @@ For an overview of the spatial shape of this data we can extract the coordinates
 ```r
 plot(getCoordinates(VALUE_Iberia_pr))
 ```
+![](/oceano/gmeteo/WORK/WWW/geoprocessoR/wiki/figs/projectGrid1.png)
+
 This object has a defined projection:
 
 ```r
