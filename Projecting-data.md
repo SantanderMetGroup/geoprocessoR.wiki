@@ -40,6 +40,7 @@ new <- projectGrid(VALUE_Iberia_pr,
                      new.CRS = "+init=epsg:28992")
 plot(getCoordinates(new))
 ```
+![](http://meteo.unican.es/work/geoprocessoR/wiki/figs/projectGrid2.png)
 
 We can perform the same operation for gridded data (e.g. object `EOBS_Iberia_pr`). 
 
@@ -47,10 +48,24 @@ We can perform the same operation for gridded data (e.g. object `EOBS_Iberia_pr`
 data("EOBS_Iberia_pr")
 plot(get2DmatCoordinates(EOBS_Iberia_pr))
 ```
+![](http://meteo.unican.es/work/geoprocessoR/wiki/figs/projectGrid3.png)
+
+
 This object has not a standard definition of the projection.
 
 ```r
 attributes(EOBS_Iberia_pr$xyCoords)
+## $names
+## [1] "x" "y"
+## 
+## $projection
+## [1] "LatLonProjection"
+## 
+## $resX
+## [1] 0.5
+## 
+## $resY
+## [1] 0.5
 ```
 
 However, we do know from the data provider that the datum and other projection arguments are: `"+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0"` as passed to function `CRS` (package `rgdal`). Therefore we give this information to argument `original.CRS` to define the original projection and allow the transformation.
@@ -61,6 +76,7 @@ grid <- projectGrid(EOBS_Iberia_pr,
                      new.CRS = "+init=epsg:28992")
 plot(get2DmatCoordinates(grid))
 ```
+![](http://meteo.unican.es/work/geoprocessoR/wiki/figs/projectGrid4.png)
 
 In this example we also use package `visualizeR` (function `spatialPlot`) to plot the original and projected data.
 
@@ -69,6 +85,8 @@ require(visualizeR)
 spatialPlot(climatology(EOBS_Iberia_pr))
 spatialPlot(climatology(grid))
 ```
+![](http://meteo.unican.es/work/geoprocessoR/wiki/figs/projectGrid5.png); ![](http://meteo.unican.es/work/geoprocessoR/wiki/figs/projectGrid6.png)
+
 
 We might only be interested in defining the projection and not in transforming it:
 
