@@ -1,4 +1,8 @@
-Grid datum definition and transformation is performed by function `projectGrid`.
+Grid datum definition and transformation is performed by function `projectGrid`. Package `rgdal` is a dependency, therefore, previous installation is needed.
+
+```r
+install.packages("rgdal")
+```
 
 In the first example we use VALUE station data in the form of a climate4R object (included in package transformeR).
 
