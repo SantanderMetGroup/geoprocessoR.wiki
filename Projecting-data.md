@@ -15,6 +15,20 @@ This object has a defined projection:
 
 ```r
 attributes(VALUE_Iberia_pr$xyCoords)
+## $names
+## [1] "x" "y"
+## 
+## $row.names
+##  [1]  1  2  3  4  5  6  7  8  9 10 11
+## 
+## $class
+## [1] "data.frame"
+## 
+## $projection
+## [1] "+proj=longlat +init=epsg:4326 +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0"
+## 
+## $resX
+## [1] 0
 ```
 
 But we want to transform the datum of the object (`new.CRS = "+init=epsg:28992"`)
