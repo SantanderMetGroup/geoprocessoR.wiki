@@ -48,7 +48,7 @@ We can perform the same operation for gridded data (e.g. object `EOBS_Iberia_pr`
 data("EOBS_Iberia_pr")
 plot(get2DmatCoordinates(EOBS_Iberia_pr))
 ```
-![](http://meteo.unican.es/work/geoprocessoR/wiki/figs/projectGrid3.png)
+![](http://meteo.unican.es/work/geoprocessoR/wiki/figs/projectGrid_3.png)
 
 
 This object has not a standard definition of the projection.
